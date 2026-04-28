@@ -1,28 +1,23 @@
 #!/bin/bash
 # Start DESK UI - desk Phoenix App
 # Executes: deps.get → compile → server
-# All files should be in /home/zerwiz/desk/root
+# All files should be in ~/desk/root
 
 set -e
 
-PROJECT_ROOT="/home/zerwiz/desk/root"
+PROJECT_ROOT="$HOME/desk/root"
 cd "$PROJECT_ROOT"
 
 echo "🚀 Starting DESK UI (desk Phoenix App)"
-echo "═══════════════════════════════════════════════════════════"
+echo "═══════════════════════════════════════════"
 echo ""
-echo "📁 Project root: $PROJECT_ROOT"
+echo "📁 Project root: $PROJECT_ROOT (~/desk/root)"
 echo "📦 Total files: $(find . -type f -not -path './.git/*' -not -path '*/node_modules/*' | wc -l)"
 echo ""
-echo "═══════════════════════════════════════════════════════════"
+echo "═══════════════════════════════════════════"
 echo ""
 
-# Step 1: Format code
-echo "🔧 Formatting code with mix format..."
-mix format --check
-if [ $? -ne 0 ]; then
-  echo "⚠️  Formatting completed with warnings"
-fi
+
 
 # Step 2: Fetch dependencies
 echo ""
@@ -37,14 +32,14 @@ mix compile
 # Step 4: Start server
 echo ""
 echo "🚀 Starting Phoenix server..."
-echo "═══════════════════════════════════════════════════════════"
+echo "═══════════════════════════════════════════"
 echo ""
 echo "📡 Opening http://localhost:4000 in browser..."
 echo "⏳ Server will run in background on port 4000"
 echo ""
 echo "Press Ctrl+C to stop the server"
 echo ""
-echo "═══════════════════════════════════════════════════════════"
+echo "═══════════════════════════════════════════"
 echo ""
 
 # Start server

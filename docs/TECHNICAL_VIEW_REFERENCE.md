@@ -571,7 +571,7 @@ end
 
 ## 📝 Architecture Philosophy
 
-This document describes the **Desk** implementation pattern, which is a Phoenix/Way-of-Pi API layer pattern that enables the browser UI to interact with backend services.
+This document describes the **Desk** implementation pattern, which is a Phoenix/desk API layer pattern that enables the browser UI to interact with backend services.
 
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐

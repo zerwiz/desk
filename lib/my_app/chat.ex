@@ -143,8 +143,8 @@ defmodule MyApp.Chat do
   """
   def get_settings(%{"session_id" => session_id}) do
     %{
-      session_id: session_id,
-      "settings" => :ok
+      "settings" => :ok,
+      session_id: session_id
     }
   end
 

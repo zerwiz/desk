@@ -17,7 +17,7 @@ defmodule MyApp.Git do
   List of hunks.
   """
   def diff(path, from, to) do
-    case `git #{git_opts(path, from, to)}`.out do
+    case System.cmd("git", git_opts(path, from, to)) do
       {:ok, output} ->
         lines = String.split(output, "\n")
 
@@ -50,7 +50,7 @@ defmodule MyApp.Git do
   - modified: List of modified files
   """
   def status(path) do
-    case `git #{git_opts(path)}`.get do
+    case System.cmd("git", git_opts(path)) do
       {:ok, output} ->
         untracked = " Untracked files:"
         staged = " Staged changes:"

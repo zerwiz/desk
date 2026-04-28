@@ -27,8 +27,8 @@ defmodule MyApp.Sessions do
   """
   def usage(%{"session_id" => session_id}) do
     %{
-      session_id: session_id,
-      "context" => :ok
+      "context" => :ok,
+      session_id: session_id
     }
   end
 
@@ -43,8 +43,8 @@ defmodule MyApp.Sessions do
   """
   def get_context(%{"session_id" => session_id}) do
     %{
-      session_id: session_id,
-      "context" => :ok
+      "context" => :ok,
+      session_id: session_id
     }
   end
 
@@ -73,8 +73,8 @@ defmodule MyApp.Sessions do
   """
   def get_settings(%{"session_id" => session_id}) do
     %{
-      session_id: session_id,
-      "settings" => :ok
+      "settings" => :ok,
+      session_id: session_id
     }
   end
 
