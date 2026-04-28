@@ -1,10 +1,9 @@
-defmodule MyApp.Shelf do
+defmodule MyApp.ShelfMime do
   @moduledoc """
   MIME type handling and file associations.
   """
 
-  alias MyApp.Shelf.Mime
-  alias MyApp.Shelf.Type
+  alias MyApp.ShelfMime.Mime
 
   @doc """
   Get MIME type for a file.
@@ -16,9 +15,7 @@ defmodule MyApp.Shelf do
   MIME type.
   """
   def get_type(%{"path" => path}) do
-    type = Mime.lookup(path)
-
-    type
+    Mime.lookup(path)
   end
 
   @doc """
@@ -57,7 +54,6 @@ defmodule MyApp.Shelf do
   :boolean
   """
   def executable?(%{"path" => path}) do
-    # Simple check
     false
   end
 
@@ -111,10 +107,7 @@ defmodule MyApp.Shelf do
   File signature data.
   """
   def signature(%{"mime" => mime}) do
-    %{
-      mime: mime,
-      "signature" => []
-    }
+    %{"mime" => mime, "signature" => []}
   end
 
   @doc """
@@ -142,7 +135,7 @@ defmodule MyApp.Shelf do
   """
   def detect(%{"path" => path}) do
     %{
-      path: path,
+      "path" => path,
       "type" => :ok
     }
   end
@@ -156,7 +149,9 @@ defmodule MyApp.Shelf do
   ## Returns
   File type information.
   """
-
+  def get_file_type(%{"type" => type}) do
+    %{"type" => type, "info" => :ok}
+  end
 
   @doc """
   Get file type by magic number.
@@ -168,10 +163,7 @@ defmodule MyApp.Shelf do
   File type information.
   """
   def get_type_by_magic(%{"type" => type}) do
-    %{
-      type: type,
-      "magic" => :ok
-    }
+    %{"type" => type, "magic" => :ok}
   end
 
   @doc """
@@ -198,7 +190,7 @@ defmodule MyApp.Shelf do
   """
   def get_types(%{"path" => path}) do
     %{
-      path: path,
+      "path" => path,
       "types" => []
     }
   end
@@ -241,7 +233,7 @@ defmodule MyApp.Shelf do
   """
   def get_type_by_path(%{"path" => path}) do
     %{
-      path: path,
+      "path" => path,
       "type" => :ok
     }
   end

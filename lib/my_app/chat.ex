@@ -58,8 +58,10 @@ defmodule MyApp.Chat do
   { :ok, result }
   """
   def process(%{"session_id" => session_id, "message" => message}) do
-    { :ok, result }
+    { :ok, MyApp.Chat.Orchestrator.start_session(session_id, [message]) }
   end
+
+
 
   @doc """
   Get tools for chat.

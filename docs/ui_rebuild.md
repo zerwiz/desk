@@ -2,7 +2,7 @@
 
 ## 📋 Overview
 
-This document provides a **comprehensive, exhaustive mapping** of every feature, component, hook, utility, API endpoint, and server function from the reference DESK UI (`/home/zerwiz/desk/root/reference/desk-ui/`) to the new Phoenix LiveView + Ash Framework architecture.
+This document provides a **comprehensive, exhaustive mapping** of every feature, component, hook, utility, API endpoint, and server function from the reference way of pi (`/home/zerwiz/desk/desk/reference/way of pi/`) to the new Phoenix LiveView + Ash Framework architecture desk.
 
 **Mission Statement:** Migrate 100% of functionality from React/Electron to Phoenix LiveView/Burrito without losing any features or user experience.
 

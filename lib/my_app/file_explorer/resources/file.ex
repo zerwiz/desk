@@ -1,11 +1,14 @@
 defmodule MyApp.FileExplorer.Resource.File do
   @moduledoc """
-  File resource for Phoenix API.
+  File resource for Ash.
   """
 
-  alias MyApp.FileExplorer
+  use Ash.Resource,
+    data_layer: AshSqlite.DataLayer
 
-  schema FileExplorer, table: :files do
+  uuid_primary_key :id
+
+  attributes do
     field :path, :string
     field :name, :string
     field :mime, :string
@@ -13,22 +16,22 @@ defmodule MyApp.FileExplorer.Resource.File do
     field :parent_id, :id
 
     timestamps type: :utc_datetime
+    uuid_primary_key :id
+    attribute :path, :string
+    attribute :name, :string
+    attribute :mime, :string
+    attribute :size, :integer
+    attribute :parent_id, :id, allow_nil?: true
+    attribute :created_at, {:utc_datetime, [type: :utc]}, default: fn _ -> DateTime.utc_now() end
+    attribute :updated_at, {:utc_datetime, [type: :utc]}
   end
 
-  def upsert(%{path: path, name: name, mime: mime, size: size, parent_id: parent_id} = attrs) do
-    FileExplorer.upsert(%{
-      "path" => path,
-      "name" => name,
-      "mime" => mime,
-      "size" => size,
-      "parent_id" => parent_id
-    })
+  actions do
+    defaults [:read, :create, :update, :destroy]
   end
 
-  def get(%{parent_id: parent_id, name: name}), do: FileExplorer.get(%{parent_id: parent_id, name: name})
-
-  def list(%{parent_id: parent_id}), do: []
-
-  def delete(%{id: id}), do: FileExplorer.delete(:id, id)
+  permissions do
+    rule :anyone, [:read, :create, :update, :destroy]
+  end
 
 end
