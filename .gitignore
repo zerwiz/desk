@@ -1,55 +1,11 @@
-# Rebar艺
-_
+# Ignore only these specific folders
 _build/
-**/ebin/
-**/priv/
+config/
+reference/
+piwithstuff/
 
-# Hex
-**/hex/
-
-# OS files
-.DS_Store
-.AppleDouble
-.LSOverride
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-.Spotlight-V100
-.Trashes
-._*ap
-
-# IDEs
-.idea/
-.vscode/
-*.sublime-project
-package.json
-.git
-
-# Logs
-*.log
-npm-debug.log
-*.pid
-*.pids
-*.lock
-*.tmp
-node_modules/
-npm-debug.log
-
-# Elixir
-erl_crash.dump
-*.beam
-**/build/
-**/rebar.lock
-
-# Coverage
-coverage.json
-
-# Dependencies
-deps/
-
-# Environment
 .env
 .env.*
+.env.local
 
-# Reference folder
-reference/
+# All other files will be visible in git

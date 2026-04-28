@@ -1,0 +1,5 @@
+# Favicons directory
+# Add your favicon images here:
+# - favicon-192x192.png
+# - favicon-512x512.png
+# - favicon.ico

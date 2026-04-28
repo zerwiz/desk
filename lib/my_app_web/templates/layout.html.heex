@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
+    <title><%= @title || "MyApp" %> | <%= @application || MyApp.App |&> &.application_name %></title>
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <%= @additional_head %>
+  </head>
+  <body>
+    <%= render @view_module @view, assigns %>
+    <%= @additional_body %>
+    <script type="text/javascript" src="/js/app.js"><%= @body_script %></script>
+  </body>
+</html>

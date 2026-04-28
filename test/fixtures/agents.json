@@ -1,0 +1,12 @@
+[
+  {
+    "id": "scout",
+    "name": "Scout Specialist",
+    "role": "scout"
+  },
+  {
+    "id": "documenter",
+    "name": "Documentation Specialist",
+    "role": "documenter"
+  }
+]

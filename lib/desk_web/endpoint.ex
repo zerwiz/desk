@@ -7,7 +7,10 @@ defmodule DeskWeb.Endpoint do
     Supervisor.start_link(children, strategy: :one_for_one)
   end
   
-  import_config
+  # Import default Phoenix configuration
+  def import_config do
+    Application.ensure_all_environments_loaded()
+  end
   
   children = [
     # This is not by default with Phx but is needed for HotReloader
@@ -16,7 +19,6 @@ defmodule DeskWeb.Endpoint do
     adapter: Phoenix.PubSub.PG2,
     server: true,
     opts: [hosts: [], keys: :persistent]
-  
   ]
   
   # See http://www.phoenixframework.org/docs/etcd for further guidance
@@ -32,10 +34,6 @@ defmodule DeskWeb.Endpoint do
       id: {DeskWeb.Endpoint, state: :started},
       start: {DeskWeb.Endpoint, :ignore}
     }
-  end
-  
-  defp import_config do
-    Application.ensure_all_environments_loaded()
   end
   
   def on_mount(:fetch_session) do

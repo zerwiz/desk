@@ -1,0 +1,6 @@
+{
+  "main": ["documenter"],
+  "info": ["documenter"],
+  "frontend": ["documenter", "scout"],
+  "Extra": ["documenter"]
+}
