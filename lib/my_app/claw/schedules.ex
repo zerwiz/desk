@@ -30,4 +30,4 @@ defmodule Desk.Claw.Schedule do
     rule :enabled_read, enabled: true, allow: [:read]
   end
   
-end()
+end

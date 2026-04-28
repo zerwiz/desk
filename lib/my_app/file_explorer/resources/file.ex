@@ -1,35 +1,34 @@
-defmodule Desk.FileExplorer.File do
-  use Ash.Resource,
-    data_layer: AshSqlite.DataLayer
-  
-  uuid_primary_key :id
-  
-  attributes do
-    uuid_primary_key :id
-    attribute :name, :string, allow_nil?: false
-    attribute :type, :atom, constraints: [one_of: [:file, :folder]], default: :file
-    attribute :path, :string, allow_nil?: false
-    attribute :depth, :integer, default: 0
-    attribute :is_expanded, :boolean, default: false
-    attribute :is_selected, :boolean, default: false
-    attribute :modified_at, {:utc_datetime, [type: :utc]}, default: fn _ -> DateTime.utc_now() end
-    attribute :created_at, {:utc_datetime, [type: :utc]}, default: fn _ -> DateTime.utc_now() end
-    attribute :size, :integer, default: 0
-    attribute :mime_type, :string, allow_nil?: true
+defmodule MyApp.FileExplorer.Resource.File do
+  @moduledoc """
+  File resource for Phoenix API.
+  """
+
+  alias MyApp.FileExplorer
+
+  schema FileExplorer, table: :files do
+    field :path, :string
+    field :name, :string
+    field :mime, :string
+    field :size, :integer
+    field :parent_id, :id
+
+    timestamps type: :utc_datetime
   end
-  
-  actions do
-    defaults [:read, :create, :update, :destroy]
-    update :toggle_expand do
-      change set_attribute(:is_expanded, expr(not is_expanded))
-    end
-    update :select do
-      change set_attribute(:is_selected, expr(true))
-    end
+
+  def upsert(%{path: path, name: name, mime: mime, size: size, parent_id: parent_id} = attrs) do
+    FileExplorer.upsert(%{
+      "path" => path,
+      "name" => name,
+      "mime" => mime,
+      "size" => size,
+      "parent_id" => parent_id
+    })
   end
-  
-  permissions do
-    rule :anyone, [:read]
-  end
-  
-end()
+
+  def get(%{parent_id: parent_id, name: name}), do: FileExplorer.get(%{parent_id: parent_id, name: name})
+
+  def list(%{parent_id: parent_id}), do: []
+
+  def delete(%{id: id}), do: FileExplorer.delete(:id, id)
+
+end

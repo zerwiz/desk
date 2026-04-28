@@ -61,7 +61,7 @@ type EditorLayoutPreset =
 
 ### WorkspaceEditorRef (Editor Operations API)
 
-The technical view exposes these operations:
+The Desk API exposes these operations:
 
 ```elixir
 @doc false
@@ -170,7 +170,7 @@ export type UiViewCatalogEntry {
 export type UiViewCatalogKind = 
   "simpleTab" |   # Nav to simple settings tab
   "openFile" |    # Open workspace file path
-  "technicalActivity"  # Activity bar action
+  "deskActivity"  # Activity bar action
 ```
 
 ### UiViewsCatalogResponse
@@ -180,7 +180,7 @@ export type UiViewsCatalogResponse {
   version: number,                    # Version for cache invalidation
   entries: UiViewCatalogEntry[],      # All catalog entries
   source: "workspace" | "default",    # Origin source
-  catalog_rel_path: string,           # Path to .wayofpi/ui-views.json
+  catalog_rel_path: string,           # Path to .desk/ui-views.json
   schema_doc_rel_path: string,        # Path to schema documentation
   parse_error?: string,               # Error if JSON parsing fails
 }
@@ -562,6 +562,50 @@ end
 
 ## 📖 Related Documentation
 
-- `docs/WOP_MULTI_AGENT_WEBSOCKET.md` - Agent streaming
-- `docs/WAYOFPI_UI_VIEWS.md` - Views catalog
+- `docs/DESK_MULTI_AGENT_WEBSOCKET.md` - Agent streaming
+- `docs/DESK_UI_VIEWS.md` - Views catalog
 - `docs/PXAPI.md` - Phoenix API patterns
+- `docs/TECHNICAL_VIEW_CONCEPTS.md` - Core concepts
+
+---
+
+## 📝 Architecture Philosophy
+
+This document describes the **Desk** implementation pattern, which is a Phoenix/Way-of-Pi API layer pattern that enables the browser UI to interact with backend services.
+
+```
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Browser    │    │   Server    │    │   Database   │
+│   (React)    │    │  (Phoenix)  │    │ (PostgreSQL) │
+│              │    │   │  │      │    │  │            │
+│  ┌─────────┐ │    │  │  │      │    │  │            │
+│  │  UI     │ │    │  │  │      │    │  │            │
+│  │Component│ │    │  │  │      │    │  │            │
+│  │  Layer  │ │    │  │  │      │    │  │            │
+│  └─────────┘ │    │  │  │      │    │  │            │
+│              │    │  │  │      │    │  │            │
+│              │    │  └─────────┘    │  │            │
+│              │    │                    │            │
+│              │    │  ┌─────────────┐    │            │
+│              │    │  │  Business   │    │            │
+│              │    │  │  Logic      │    │            │
+│              │    │  └─────────────┘    │            │
+│              │    │                    │            │
+│              │    │  ┌─────────────┐    │            │
+│              │    │  │   API Layer │    │            │
+│              │    │  └─────────────┘    │            │
+│              │    │                    │            │
+│              │    │  ┌─────────────┐    │            │
+│              │    │  │  Web Socket │    │            │
+│              │    │  └─────────────┘    │            │
+│              │    └──────────────────────┘           │
+│              │                   │                   │
+│  User Input  ──────────────────►  User Feedback     │
+└─────────────┘    └───────────────┴───────────────────┘
+```
+
+The Desk Architecture ensures:
+- User actions are captured via WebSocket subscriptions
+- Business logic is centralized and reusable
+- UI component rendering is separated
+- Type safety via TypeScript types

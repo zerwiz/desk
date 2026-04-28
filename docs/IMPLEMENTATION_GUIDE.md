@@ -12,12 +12,12 @@ The Technical View follows this architecture:
                           │
 ┌─────────────────────────▼────────────────────────────────┐
 │                  Phoenix Components                       │
-│              (wayofpi-ui/src/components)                  │
+│              (desk-ui/src/components)                  │
 └─────────────────────────┬────────────────────────────────┘
                           │
 ┌─────────────────────────▼────────────────────────────────┐
 │              Phoenix LiveView Controllers                 │
-│              (wayofpi-ui/src/app/controllers)             │
+│              (desk-ui/src/app/controllers)             │
 └─────────────────────────┬────────────────────────────────┘
                           │
 ┌─────────────────────────▼────────────────────────────────┐
@@ -303,9 +303,9 @@ end
 ## 📚 Related Files
 
 - `docs/TECHNICAL_VIEW_REFERENCE.md` - Full reference
-- `reference/wayofpi-ui/src/types/uiViewsCatalog.ts` - View catalog types
-- `reference/wayofpi-ui/src/types/technicalShell.ts` - Technical types
-- `reference/wayofpi-ui/src/components/ExplorerSidebar.tsx` - File explorer
+- `reference/desk-ui/src/types/uiViewsCatalog.ts` - View catalog types
+- `reference/desk-ui/src/types/technicalShell.ts` - Technical types
+- `reference/desk-ui/src/components/ExplorerSidebar.tsx` - File explorer
 
 ## 🎯 Critical Success Factors
 

@@ -2,7 +2,7 @@
 
 ## 📋 Overview
 
-This document provides a **comprehensive, exhaustive mapping** of every feature, component, hook, utility, API endpoint, and server function from the reference DESK UI (`/home/zerwiz/desk/root/reference/wayofpi-ui/`) to the new Phoenix LiveView + Ash Framework architecture.
+This document provides a **comprehensive, exhaustive mapping** of every feature, component, hook, utility, API endpoint, and server function from the reference DESK UI (`/home/zerwiz/desk/root/reference/desk-ui/`) to the new Phoenix LiveView + Ash Framework architecture.
 
 **Mission Statement:** Migrate 100% of functionality from React/Electron to Phoenix LiveView/Burrito without losing any features or user experience.
 
@@ -396,7 +396,7 @@ This document provides a **comprehensive, exhaustive mapping** of every feature,
 #### API Utilities
 | Source Utility | Target Elixir Module | Description |
 |----------------|---------------------|-------------|
-| `src/utils/wayofpiDevApiWarmup.ts` | `lib/my_app/utils/api_warmup.ex` | API warmup |
+| `src/utils/deskDevApiWarmup.ts` | `lib/my_app/utils/api_warmup.ex` | API warmup |
 
 ---
 
@@ -520,15 +520,15 @@ mix deps.add dialyzer
 #### 0.2 Configure Environment Variables
 ```elixir
 # .env
-WOP_WORKSPACE=/home/user/projects
-WOP_CLAW_SCHEDULER=0
-WOP_ALLOW_WORKSPACE_SWITCH=1
-WOP_LLM_PROVIDER=ollama
-WOP_OLLAMA_HOST=http://localhost:11434
-WOP_OLLAMA_MODEL=llama3.2
-WOP_ALLOW_WORKSPACE_SWITCH=1
-WOP_SERVER_PORT=3333
-WOP_SERVER_HOST=127.0.0.1
+DESK_WORKSPACE=/home/user/projects
+DESK_CLAW_SCHEDULER=0
+DESK_ALLOW_WORKSPACE_SWITCH=1
+DESK_LLM_PROVIDER=ollama
+DESK_OLLAMA_HOST=http://localhost:11434
+DESK_OLLAMA_MODEL=llama3.2
+DESK_ALLOW_WORKSPACE_SWITCH=1
+DESK_SERVER_PORT=3333
+DESK_SERVER_HOST=127.0.0.1
 ```
 
 #### 0.3 Create Directory Structure
@@ -950,17 +950,17 @@ defmodule MyApp.Desktop.Builder do
     |> Burrito.with_icon("icon.png")
     |> Burrito.with_windows_7_compat
     |> Burrito.with_64bit_binary
-    |> Burrito.with_executable_name("wayofpi")
+    |> Burrito.with_executable_name("desk")
     |> Burrito.with_auto_launch(true)
     |> Burrito.with_file_associations([
       %{
         pattern: "*",
         name: "All files",
-        application: "wayofpi",
+        application: "desk",
         icon: :application_icon
       }
     ])
-    |> Burrito.with_shortcut("wayofpi.desktop")
+    |> Burrito.with_shortcut("desk.desktop")
     |> Burrito.with_menu("DESK")
     |> Burrito.with_startup_folder(true)
     |> Burrito.with_unity_integration(true)
