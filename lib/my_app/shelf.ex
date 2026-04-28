@@ -156,12 +156,7 @@ defmodule MyApp.Shelf do
   ## Returns
   File type information.
   """
-  def get_file_type(%{"type" => type}) do
-    %{
-      type: type,
-      "info" => :ok
-    }
-  end
+
 
   @doc """
   Get file type by magic number.
