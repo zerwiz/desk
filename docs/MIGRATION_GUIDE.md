@@ -1,10 +1,10 @@
-contiun# Way of Pi Terminal UI Migration Guide
+contiun# DESK Terminal UI Migration Guide
 
 ## From React Components to Phoenix Ash Framework
 
 ### Overview
 
-This guide documents the migration of the Way of Pi Terminal UI from React/TypeScript to:
+This guide documents the migration of the DESK Terminal UI from React/TypeScript to:
 - **Phoenix LiveView** (for interactive UI components)
 - **Ash** (for data modeling and persistence)
 
@@ -99,9 +99,9 @@ just terminal:ui_server start
 
 See `justfile` for build scripts and configuration.
 
-## Building the Way of Pi UI
+## Building the DESK UI
 
-To build the Way of Pi Terminal interface:
+To build the DESK Terminal interface:
 
 1. Setup the project:
    ```bash

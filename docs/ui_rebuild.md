@@ -2,7 +2,7 @@
 
 ## 📋 Overview
 
-This document provides a **comprehensive, exhaustive mapping** of every feature, component, hook, utility, API endpoint, and server function from the reference Way of Pi UI (`/home/zerwiz/CodeP/root/reference/wayofpi-ui/`) to the new Phoenix LiveView + Ash Framework architecture.
+This document provides a **comprehensive, exhaustive mapping** of every feature, component, hook, utility, API endpoint, and server function from the reference DESK UI (`/home/zerwiz/desk/root/reference/wayofpi-ui/`) to the new Phoenix LiveView + Ash Framework architecture.
 
 **Mission Statement:** Migrate 100% of functionality from React/Electron to Phoenix LiveView/Burrito without losing any features or user experience.
 
@@ -668,7 +668,7 @@ defmodule MyAppWeb.HomeLive do
   def mount(_params, _session, socket) do
     {:ok, 
      assign(socket, 
-       title: "Way of Pi",
+       title: "DESK",
        tree: MyApp.FileExplorer.get_tree(),
        agents: MyApp.Agents.list_agents())}
   end
@@ -943,8 +943,8 @@ defmodule MyApp.Desktop.Builder do
   
   def build do
     Burrito
-    |> Burrito.with_name("Way of Pi")
-    |> Burrito.with_app_name("Way of Pi")
+    |> Burrito.with_name("DESK")
+    |> Burrito.with_app_name("DESK")
     |> Burrito.with_version("1.0.0")
     |> Burrito.with_description("A powerful document management system")
     |> Burrito.with_icon("icon.png")
@@ -961,7 +961,7 @@ defmodule MyApp.Desktop.Builder do
       }
     ])
     |> Burrito.with_shortcut("wayofpi.desktop")
-    |> Burrito.with_menu("Way of Pi")
+    |> Burrito.with_menu("DESK")
     |> Burrito.with_startup_folder(true)
     |> Burrito.with_unity_integration(true)
     |> Burrito.with_system_tray(true)
@@ -1195,7 +1195,7 @@ mix release
 **Built with ❤️ using Elixir, Phoenix, Ash, and Burrito**
 </think>
 
-I've created a comprehensive `ui_rebuild.md` file that covers **every single feature, component, hook, utility, and API endpoint** from the Way of Pi reference UI. This is a complete migration guide with:
+I've created a comprehensive `ui_rebuild.md` file that covers **every single feature, component, hook, utility, and API endpoint** from the DESK reference UI. This is a complete migration guide with:
 
 ## What's Included
 

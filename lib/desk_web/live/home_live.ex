@@ -5,7 +5,7 @@ defmodule DeskWeb.HomeLive do
     socket = 
       socket
       |> assign(
-        title: "Desk - Way of Pi",
+        title: "Desk - DESK",
         tree: fetch_tree(),
         agents: fetch_agents(),
         loading: true

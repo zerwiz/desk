@@ -1,0 +1,13 @@
+<div class="terminal-container" id="terminal-{{ @session_id }}">
+  <div id="terminal-{{ @session_id }}" class="xterm-container"></div>
+  <div class="terminal-status">
+    <span class="connection-status">Connected</span>
+    <span class="buffer-size">Buffer: {{ @buffer_size }} lines</span>
+    <span class="theme">{{ @theme }}</span>
+  </div>
+</div>
+
+<script type="module">
+  import { TerminalHook } from "./terminal_hook.js"
+  window.TerminalHook = TerminalHook
+</script>

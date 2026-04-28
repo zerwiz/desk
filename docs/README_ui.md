@@ -1,8 +1,8 @@
-# Way of Pi Terminal - UI Components
+# DESK Terminal - UI Components
 
 ## Overview
 
-This directory contains migrated Phoenix LiveView components for the Way of Pi Terminal UI.
+This directory contains migrated Phoenix LiveView components for the DESK Terminal UI.
 
 ## Components
 

@@ -1,18 +1,17 @@
-import Config
+use Config
 
-config :desk, Desk.Endpoint,
-  http_server: Plug.CowboyHttpServer,
-  plug_options_builder: [
-    parse_query: true,
-    secret_key_base: System.get_env("SECRET_KEY_BASE") || generate_random_secret(),
-    server: true,
-    url: {:host, :env, {"PORT", 4000}},
-    sign_in: :session,
-    sign_in_flashes: {Phoenix.LiveView, :flash, [session: :sign_in]}
-  ]
+# Configure the app in dev mode
+if !system("mix") do
+  import_config
+end
 
-config :ash, :query,
-  pool_size: 4
-
-config :ash_postgres,
-  pool_size: 4
+config :my_app, MyAppWeb.Endpoint,
+  http: [ip: {0, 0, 0, 0}, port: 4000],
+  check_origin: false,
+  code_reloader: true,
+  debug_errors: true,
+  secret_key_base: "dev-secret-key-base",
+  server: Plug.SSE,
+  pool_size_env_var: "POOL_SIZE",
+  http: [:inet6],
+  transport_mod: [:cowboy_cow]
